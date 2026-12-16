@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktivasi Mikrofon - Voice Browser</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-primary: #09090b;
+      --text-muted: #71717a;
+      --border-color: #e4e4e7;
+      --card-bg: #fafafa;
+      --active-bg: #18181b;
+      --active-text: #ffffff;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #09090b;
+        --text-primary: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --border-color: #27272a;
+        --card-bg: #18181b;
+        --active-bg: #f4f4f5;
+        --active-text: #09090b;
+      }
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 32px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      background-color: var(--active-bg);
+      color: var(--active-text);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .status-msg.success {
+      color: #10b981;
+    }
+
+    .status-msg.error {
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="23"/>
+      <line x1="8" y1="23" x2="16" y2="23"/>
+    </svg>
+
+    <h1>Aktivasi Izin Mikrofon</h1>
+    <p>Voice Browser membutuhkan izin mikrofon untuk dapat mendengarkan perintah suara Anda. Klik tombol di bawah untuk mengizinkan.</p>
+
+    <button id="grant-btn" class="btn">Aktifkan Mikrofon</button>
+    <div id="status-msg" class="status-msg"></div>
+  </div>
+
+  <script src="permission.js"></script>
+</body>
+</html>

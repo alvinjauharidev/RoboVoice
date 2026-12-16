@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robo Voice</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="glass-app">
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="brand">
+        <img src="../../assets/icons/icon128.png" class="brand-icon-img" alt="RV Logo"
+          style="width: 22px; height: 22px; border-radius: 5px; object-fit: cover; box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);" />
+        <span class="brand-name">Robo Voice</span>
+      </div>
+      <div class="header-right">
+        <button id="detach-btn" class="icon-btn" title="Open in Standalone Window">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </button>
+        <span id="voice-indicator" class="indicator-orb idle" title="Status"></span>
+      </div>
+    </header>
+
+    <!-- Apple Segmented Pill Tabs -->
+    <nav class="segmented-control">
+      <button class="segment-btn active" data-tab="tab-voice">Voice</button>
+      <button class="segment-btn" data-tab="tab-aliases">Aliases</button>
+      <button class="segment-btn" data-tab="tab-commands">Commands</button>
+      <button class="segment-btn" data-tab="tab-settings">Settings</button>
+    </nav>
+
+    <!-- Tab 1: Voice Controller (Main) -->
+    <section id="tab-voice" class="tab-content active">
+      <!-- Apple Liquid Glass Voice Capsule Hero -->
+      <div id="voice-capsule" class="liquid-capsule">
+        <button id="mic-btn" class="mic-orb-wrapper" title="Hold or Click to Speak">
+          <div id="mic-orb" class="mic-orb idle"></div>
+        </button>
+        <div class="capsule-content">
+          <span id="status-label" class="capsule-sub">READY</span>
+          <span id="status-text" class="capsule-title">Hold to speak or click...</span>
+        </div>
+      </div>
+
+      <!-- Live Transcript Box -->
+      <div id="transcript-display" class="transcript-pill hidden">
+        "<span id="transcript-text">...</span>"
+      </div>
+
+      <!-- Permission Banner -->
+      <div id="perm-banner" class="perm-banner hidden">
+        <span>⚠️ Izin Mikrofon Belum Aktif</span>
+        <button id="open-perm-btn" class="btn-glass btn-sm">Aktifkan Izin</button>
+      </div>
+
+      <!-- Text Fallback Input -->
+      <form id="text-form" class="command-input-wrapper">
+        <input type="text" id="text-input" placeholder="Ketik perintah (e.g. buka gemini)..." autocomplete="off">
+        <button type="submit" class="btn-send" title="Jalankan">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Recent Commands List -->
+      <div class="section-box">
+        <div class="section-title-bar">
+          <span class="section-label">Recent Commands</span>
+          <button id="clear-recent-btn" class="btn-link">Clear</button>
+        </div>
+        <ul id="recent-list" class="apple-list">
+          <li class="empty-msg">Belum ada perintah terakhir.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 2: User Custom Aliases -->
+    <section id="tab-aliases" class="tab-content">
+      <div class="section-box">
+        <div class="section-title-bar">
+          <span id="alias-form-title" class="section-label">Tambah Alias Baru</span>
+          <button id="alias-cancel-btn" type="button" class="btn-link hidden">Batal Edit</button>
+        </div>
+        <p class="section-hint">Petakan frasa singkat ke URL tujuan (Prioritas utama di atas registry).</p>
+
+        <form id="add-alias-form" class="form-grid">
+          <div class="form-row-2">
+            <input type="text" id="alias-name" placeholder="Pintasan / Nama (e.g. yt)" required>
+            <input type="text" id="alias-url" placeholder="URL Target (e.g. youtube.com)" required>
+          </div>
+          <input type="text" id="alias-keywords" placeholder="Kata Kunci alternatif (pisahkan koma: yt, utub)">
+          <button type="submit" id="alias-submit-btn" class="btn-glass btn-block">+ Tambah Alias</button>
+        </form>
+
+        <div class="list-header-bar">
+          <span class="section-label">Daftar Alias Tersimpan</span>
+        </div>
+        <ul id="aliases-list" class="apple-list max-h">
+          <!-- Filled dynamically -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 3: Custom Commands (Macros) -->
+    <section id="tab-commands" class="tab-content">
+      <div class="section-box">
+        <div class="section-title-bar">
+          <span id="cmd-form-title" class="section-label">Tambah Custom Command</span>
+          <button id="cmd-cancel-btn" type="button" class="btn-link hidden">Batal Edit</button>
+        </div>
+        <p class="section-hint">Buat perintah macro seperti "Mode Coding" yang membuka banyak situs sekaligus.</p>
+
+        <form id="add-cmd-form" class="form-grid">
+          <div class="form-row-2">
+            <input type="text" id="cmd-name" placeholder="Nama Macro (e.g. Mode Coding)" required>
+            <input type="text" id="cmd-trigger" placeholder="Frasa Trigger (e.g. mode coding)" required>
+          </div>
+          <select id="cmd-mode" class="glass-select">
+            <option value="new_window">Buka di Window Baru</option>
+            <option value="new_tab">Buka di Tab Baru</option>
+          </select>
+          <textarea id="cmd-targets"
+            placeholder="Daftar Target (satu per baris):&#10;github&#10;stackoverflow&#10;http://localhost:5173"
+            rows="3" required></textarea>
+          <button type="submit" id="cmd-submit-btn" class="btn-glass btn-block">+ Tambah Command</button>
+        </form>
+
+        <div class="list-header-bar">
+          <span class="section-label">Daftar Macro Commands</span>
+        </div>
+        <ul id="commands-list" class="apple-list max-h">
+          <!-- Filled dynamically -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 4: Settings -->
+    <section id="tab-settings" class="tab-content">
+      <div class="section-box">
+        <span class="section-label">Settings</span>
+
+        <div class="setting-row">
+          <label for="setting-lang">Bahasa Voice</label>
+          <select id="setting-lang" class="glass-select">
+            <option value="id-ID">Bahasa Indonesia (id-ID)</option>
+            <option value="en-US">English (en-US)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label>Built-in Registry</label>
+          <div class="chip-group">
+            <span class="glass-chip">Gemini → gemini.google.com</span>
+            <span class="glass-chip">YouTube → youtube.com</span>
+            <span class="glass-chip">GitHub → github.com</span>
+            <span class="glass-chip">ChatGPT → chatgpt.com</span>
+          </div>
+        </div>
+
+        <div class="danger-box">
+          <button id="reset-all-btn" class="btn-danger btn-block">Reset Semua Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+      <span>Robo Voice 1.0 • Alvin Jauhari Dev</span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>

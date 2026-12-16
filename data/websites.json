@@ -1,0 +1,87 @@
+{
+  "gemini": {
+    "name": "Gemini AI",
+    "url": "https://gemini.google.com",
+    "aliases": ["gemini", "google gemini", "gemini ai"]
+  },
+  "youtube": {
+    "name": "YouTube",
+    "url": "https://youtube.com",
+    "aliases": ["youtube", "yt"]
+  },
+  "github": {
+    "name": "GitHub",
+    "url": "https://github.com",
+    "aliases": ["github", "git hub", "git"]
+  },
+  "chatgpt": {
+    "name": "ChatGPT",
+    "url": "https://chatgpt.com",
+    "aliases": ["chatgpt", "chat gpt", "openai"]
+  },
+  "google": {
+    "name": "Google",
+    "url": "https://google.com",
+    "aliases": ["google", "gugle"]
+  },
+  "whatsapp": {
+    "name": "WhatsApp Web",
+    "url": "https://web.whatsapp.com",
+    "aliases": ["whatsapp", "wa", "wa web", "whatsapp web"]
+  },
+  "wikipedia": {
+    "name": "Wikipedia",
+    "url": "https://wikipedia.org",
+    "aliases": ["wikipedia", "wiki"]
+  },
+  "stackoverflow": {
+    "name": "Stack Overflow",
+    "url": "https://stackoverflow.com",
+    "aliases": ["stackoverflow", "stack overflow", "so"]
+  },
+  "gmail": {
+    "name": "Gmail",
+    "url": "https://mail.google.com",
+    "aliases": ["gmail", "email", "mail"]
+  },
+  "x": {
+    "name": "Twitter / X",
+    "url": "https://x.com",
+    "aliases": ["twitter", "x"]
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "url": "https://www.tiktok.com",
+    "aliases": ["tiktok", "tik tok", "tt"]
+  },
+  "instagram": {
+    "name": "Instagram",
+    "url": "https://www.instagram.com",
+    "aliases": ["instagram", "ig", "insta"]
+  },
+  "telegram": {
+    "name": "Telegram Web",
+    "url": "https://web.telegram.org",
+    "aliases": ["telegram", "tele", "tg"]
+  },
+  "facebook": {
+    "name": "Facebook",
+    "url": "https://www.facebook.com",
+    "aliases": ["facebook", "fb"]
+  },
+  "linkedin": {
+    "name": "LinkedIn",
+    "url": "https://www.linkedin.com",
+    "aliases": ["linkedin"]
+  },
+  "spotify": {
+    "name": "Spotify",
+    "url": "https://open.spotify.com",
+    "aliases": ["spotify"]
+  },
+  "canva": {
+    "name": "Canva",
+    "url": "https://www.canva.com",
+    "aliases": ["canva"]
+  }
+}
